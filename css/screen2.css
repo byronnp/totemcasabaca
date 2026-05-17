@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+body{
+    font-family: 'Montserrat', sans-serif;
+}
+.header1 {
+    background-color: #fff;
+    text-align: left;
+    padding: 80px;
+
+}
+
+.content {
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #f1f1f1;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    margin: 20px;
+    border-radius: 50px;
+}
+
+.content img {
+    float: left;
+    margin-bottom: 10px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px;
+}
+
+.chip {
+    margin: 5px;
+    padding: 10px 20px;
+    background-color: #e0e0e0;
+    border-radius: 25px;
+}
+
+.chip-btn {
+    /* setup for the transition */
+    transition: transform 0.3s ease;
+  
+    /*
+    Other styles here...
+    */
+  }
+  
+  .chip-btn:active {
+    /* this will scale the button to 90% of its original size when it's clicked */
+    transform: scale(0.9);
+  }
+
+  /*=================*/
+  .img-containercard {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+.auto-imgcard {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.loadercard {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-left-color: #000;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}

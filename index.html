@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>new app</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="./css/index.css">
+  <link rel="stylesheet" type="text/css" href="./css/screen2.css">
+  <link rel="stylesheet" type="text/css" href="./css/screen3.css">
+  <link rel="stylesheet" type="text/css" href="./css/screen4.css">
+  <link rel="stylesheet" type="text/css" href="./css/screen5.css">
+  <link rel="stylesheet" type="text/css" href="./css/spinner.css">
+  <link rel="stylesheet" type="text/css" href="./css/popup.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.0/css/all.min.css">
+  <!-- <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> -->
+	<style>
+    .screen {
+        display: none;
+        width: 100vw;
+        height: 100vh;
+        position: absolute;
+        top: 0;
+        left: 0;
+        color: rgb(8, 5, 5);
+        background-color: rgb(255, 255, 255);
+    }
+    .active {
+        display: block;
+    }
+</style>
+	<script src="./js/hammer.min.js"></script>
+</head>
+
+<script src="webOSTVjs-1.2.4/webOSTV.js" charset="utf-8"></script>
+<script src="webOSTVjs-1.2.4/webOSTV-dev.js" charset="utf-8"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<body>
+  <div class="loader-container vertical-container" id="loaderContainer">
+      <div class="loader"></div>
+      <span class="loader-message">Cargando datos...</span> <!-- Mensaje del loading -->
+  </div>
+
+  
+
+  <div id="my-modal" class="modal">
+    <div class="modal-content">
+      <p class="modal-body" ><div id="textodialog" style="font-size: 40px;"></div></p>
+      <div class="modal-footer">
+        <button id="close-modal-btn">Cerrar modal</button>
+      </div>
+    </div>
+  </div>
+
+ <!-- Pantalla 1 -->
+ <div id="screen1" class="screen active">
+  <div class="row">
+      <span class="label">Consulta el costo de tu <br> mantenimiento<br><b>aquí</span>
+  </div>
+  <div class="row">
+    <div id="overlayVideo">
+        <video src="https://catalogo.epicentro-digital.com/webos/stanbyme_lg.mp4" autoplay muted="true" loop playsinline></video>
+    </div>
+      <div class="center">
+          <button class="round-btn" onclick="navigateTo('screen2')"><img src="./img/presionar.svg" style="width: 100px;"></button>
+      </div>
+  </div>
+  <div class="footer">
+      <img src="./img/Bodegon.png" class="responsive-image" alt="Icon">
+      <img src="./img/footercasabaca.png" alt="Icon">
+  </div>
+</div>
+
+<!-- Pantalla 2 -->
+<div id="screen2" class="screen">
+    <div class="header1">
+        <img class="image-left" src="./img/toyotaprimerdia.svg" width="80%" alt="Imagen">
+    </div>
+
+    <div class="row">
+      <div class="content" >
+        <div class="card">
+              <div>
+                  <div class="chips" id="content"></div>
+              </div>
+        </div>
+    </div>
+    </div>
+   
+
+    <div class="footer">
+        <img src="./img/Bodegon.png" class="responsive-image" alt="Icon">
+        <img src="./img/footercasabaca.png" alt="Icon">
+        <!-- Agrega contenido aquí para la tercera fila si lo necesitas -->
+    </div>
+  </div>
+
+  <!-- Pantalla 3 -->
+<div id="screen3" class="screen">
+  <div class="header1">
+      <img class="image-left" src="./img/toyotaprimerdia.svg" width="80%" alt="Imagen">
+  </div>
+  <div class="navbar">
+      <button onclick="navigateTo('screen2')"><i class="fa fa-arrow-left"></i></button>
+      <h1>Seleccione su modelo</h1>
+      <button onclick="navigateTo('screen1')"><i class="fa fa-home"></i></button>
+  </div>
+  <div class="row">
+    <div class="card-auto-container" id="contentCard"></div>
+  </div>
+  
+
+  <div class="footer">
+      <img src="./img/Bodegon.png" class="responsive-image" alt="Icon">
+      <img src="./img/footercasabaca.png" alt="Icon">
+      <!-- Agrega contenido aquí para la tercera fila si lo necesitas -->
+  </div>
+</div>
+
+ <!-- Pantalla 4 -->
+ <div id="screen4" class="screen">
+  <header>
+      <img id="imgcabecera" src="" width="70%" alt="Imagen de cabecera">
+      <!-- <div class="overlay-text">Texto sobre la imagen</div> -->
+  </header>
+
+  <div class="navbar">
+      <button onclick="navigateTo('screen3')"><i class="fa fa-arrow-left"></i></button>
+      <h1 id="pageTitle"></h1>
+      <button onclick="navigateTo('screen1')"><i class="fa fa-home"></i></button>
+  </div>
+  <div class="row">
+    <div class="card-form">
+      <div class="container">
+        <form>
+
+          <div class="my-input-group">
+            <div class="my-input-field"> 
+              <span class="my-input-addon">Versión</span>
+              <input 
+                type="text" 
+                class="my-input" 
+                id="inputversion" 
+                placeholder="Enter url here"
+                value="" disabled>
+            </div>
+          </div>
+
+         <div id="inputTransmicion"></div>
+
+          <div class="my-input-group">
+            <div class="my-input-field"> 
+              <span class="my-input-addon">Combustible</span>
+              <input 
+                type="text" 
+                class="my-input" 
+                id="inputconbustible" 
+                placeholder="Enter url here"
+                value="" disabled>
+            </div>
+          </div>
+          <div class="my-input-group">
+            <div class="my-input-field"> 
+              <span class="my-input-addon">Año Fabricación</span>
+              <!-- <label class="my-label">sdasdasd</label> -->
+              <input 
+              type="text" 
+              class="my-input" 
+              id="inputanio" 
+              placeholder="Enter url here"
+              value="asdasdasdasd" disabled>
+          </div>
+          </div>
+
+          <div id="inputkilometraje"></div>
+        
+        </form>
+        <div class="button-grid">
+          <button class="primary-btn" id="conultamantenimiento">Consultar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <img src="./img/Bodegon.png" class="responsive-image" alt="Icon">
+    <img src="./img/footercasabaca.png" alt="Icon">
+    <!-- Agrega contenido aquí para la tercera fila si lo necesitas -->
+</div>
+
+ </div>
+
+ <!-- Pantalla 5 -->
+ <div id="screen5" class="screen">
+    <header>
+        <img id="imgcabecerafin" src="" width="70%" alt="Imagen de cabecera">
+        <!-- <div class="overlay-text">Texto sobre la imagen</div> -->
+    </header>
+    <div class="navbar">
+        <button onclick="navigateTo('screen4')"><i class="fa fa-arrow-left"></i></button>
+        <h1 id="pageTitleFin"></h1>
+        <button onclick="navigateTo('screen1')"><i class="fa fa-home"></i></button>
+    </div>
+    <div class="row-item">
+        <div id="header_mantenimiento"></div>
+        <div class="card-form-item">
+          <div id="listaItemrequerido"></div>
+        </div>
+        <div id="header_mantenimiento_recomendados"></div>
+        <div class="card-form-item">
+          <div id="listaItemopcionales"></div>
+        </div>
+    </div>
+<!--     <div class="row-item">
+      <div class="card-form-item">
+         <div id="listaItemopcionales">
+         </div>
+       </div>
+   </div> -->
+
+
+   <footer class="site-footer">
+      <div class="footer-section">
+          <div class="footer-info" style="display: none;">
+              <div class="info-label">Valor Mantenimiento: </div>
+              <div class="info-value"><input type="text" class="my-input-footer" id="valormantenimiento" placeholder="Ingrese el tipo de Transmisión" value="" disabled></div>
+          </div>
+          <div class="footer-info" style="display: none;" >
+            <div class="info-label">Valor Recomendados:</div>
+            <div class="info-value"><input type="text" class="my-input-footer" id="valorrecomendados" placeholder="Ingrese el tipo de Transmisión" value="" disabled></div>
+        </div>
+        <div class="footer-info">
+          <div class="info-label">Total Mantenimiento + IVA:</div>
+          <div class="info-value"><input type="text" class="my-input-footer" id="valototal" placeholder="Valor toal mantenimiento" value="" disabled></div>
+        </div>
+      </div>
+  </footer>
+ </div>
+
+
+ <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	<script>
+    /* orientacion de pantalla */
+    if (typeof webOSSystem !== 'undefined') {
+      const screenOrientation = 'portrait';
+      webOSSystem.setWindowOrientation(screenOrientation);
+    }else{
+      document.addEventListener('screenOrientationChange', function (event) {
+        // document.getElementById('posicionventanados').textContent = 'handleScreenOrientationChange' + event.screenOrientation;
+        // Step 2. Calling the webOSSystem.setWindowOrientation API
+        webOSSystem.setWindowOrientation(event.screenOrientation);
+      });
+      window.onresize = function () {
+        // document.getElementById('redimencion').textContent =  'width x height : ' + window.innerWidth + ' x ' + window.innerHeight;
+      };
+
+      document.addEventListener('screenOrientationChange', function (event) {
+        // document.getElementById('posicionventanados').textContent = 'handleScreenOrientationChange' + event.screenOrientation;
+        // Step 2. Calling the webOSSystem.setWindowOrientation API
+        webOSSystem.setWindowOrientation(event.screenOrientation);
+      });
+      window.onresize = function () {
+        // document.getElementById('redimencion').textContent =  'width x height : ' + window.innerWidth + ' x ' + window.innerHeight;
+      };
+    }
+    // Función de navegación
+    function navigateTo(screenId) {
+      
+        if(screenId == 'screen2'){
+          this.obtenerfamilia();
+        }
+        document.querySelectorAll('.screen').forEach(function(screen) {
+            screen.classList.remove('active');
+        });
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    // Instancias de Hammer para cada botón
+    var hammerInstance1 = new Hammer(document.getElementById('goToScreen2'));
+    var hammerInstance2 = new Hammer(document.getElementById('goToScreen3'));
+
+    // Adjuntar evento 'tap' a los detectores
+    hammerInstance1.on('tap', function() {
+        navigateTo('screen2');
+    });
+    hammerInstance2.on('tap', function() {
+        navigateTo('screen1');
+    });
+  </script>
+  <script src="./js/home.js"></script>
+</body>
+
+</html>
